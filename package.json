@@ -1,0 +1,22 @@
+{
+  "name": "public-health-clinical-data-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Static multi-page portfolio website for a Public Health & Clinical Data Analyst specializing in Biostatistics, Epidemiology, Psychometrics, and Clinical SAS.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/tailwind": "^5.1.5",
+    "astro": "^4.16.18",
+    "tailwindcss": "^3.4.17"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.7.2"
+  }
+}

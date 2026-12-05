@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../data/siteConfig';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = siteConfig.headline,
+} = Astro.props;
+
+const pageTitle =
+  title === 'Home'
+    ? `${siteConfig.fullName} — ${siteConfig.headline}`
+    : `${title} | ${siteConfig.fullName}`;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (!stored && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch {
+          // Storage unavailable; default to light theme
+        }
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col bg-surface text-slate-900 dark:bg-surface-dark dark:text-slate-100">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-clinical-700 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg dark:focus:bg-teal-500 dark:focus:text-slate-950"
+    >
+      Skip to main content
+    </a>
+
+    <Header currentPath={Astro.url.pathname} />
+
+    <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>

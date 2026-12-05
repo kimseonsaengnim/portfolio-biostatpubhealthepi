@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="sir-title sir-desc">
+  <title id="sir-title">SIR Compartmental Infectious Disease Model Schematic</title>
+  <desc id="sir-desc">Clean clinical diagram showing Susceptible, Infected, and Recovered epidemic curves over time.</desc>
+  <rect width="800" height="450" fill="#F8F7F4"/>
+  <rect x="32" y="32" width="736" height="386" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <!-- Header bar -->
+  <text x="64" y="76" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#0F172A">SIR Compartmental Trajectory (Synthetic Simulation)</text>
+  <text x="64" y="100" font-family="monospace" font-size="13" fill="#0F6B6B">dS/dt = -βSI/N   |   dI/dt = βSI/N - γI   |   dR/dt = γI</text>
+  <!-- Gridlines -->
+  <g stroke="#E2E8F0" stroke-width="1">
+    <line x1="88" y1="145" x2="736" y2="145"/>
+    <line x1="88" y1="205" x2="736" y2="205"/>
+    <line x1="88" y1="265" x2="736" y2="265"/>
+    <line x1="88" y1="325" x2="736" y2="325"/>
+  </g>
+  <!-- Axes -->
+  <line x1="88" y1="130" x2="88" y2="355" stroke="#475569" stroke-width="1.5"/>
+  <line x1="88" y1="355" x2="736" y2="355" stroke="#475569" stroke-width="1.5"/>
+  <!-- Susceptible curve -->
+  <path d="M 88 148 C 210 150, 290 220, 380 285 C 470 335, 580 344, 736 346" fill="none" stroke="#1E40AF" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Infected curve -->
+  <path d="M 88 348 C 190 344, 260 270, 330 198 C 390 140, 445 245, 540 322 C 615 348, 675 352, 736 353" fill="none" stroke="#B91C1C" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Recovered curve -->
+  <path d="M 88 354 C 220 352, 310 315, 410 230 C 500 165, 610 152, 736 149" fill="none" stroke="#0F6B6B" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Legend -->
+  <g font-family="system-ui, sans-serif" font-size="13" font-weight="600">
+    <rect x="88" y="376" width="14" height="4" rx="2" fill="#1E40AF"/>
+    <text x="110" y="383" fill="#1E293B">Susceptible (S)</text>
+    <rect x="242" y="376" width="14" height="4" rx="2" fill="#B91C1C"/>
+    <text x="264" y="383" fill="#1E293B">Infected (I)</text>
+    <rect x="372" y="376" width="14" height="4" rx="2" fill="#0F6B6B"/>
+    <text x="394" y="383" fill="#1E293B">Recovered (R)</text>
+    <text x="580" y="383" font-family="monospace" font-size="12" fill="#64748B">Time (Days)</text>
+  </g>
+</svg>

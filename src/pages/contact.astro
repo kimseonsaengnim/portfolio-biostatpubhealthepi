@@ -1,0 +1,315 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../data/siteConfig';
+
+const isLiveEmail =
+  !siteConfig.email.trim().startsWith('[PLACEHOLDER:') &&
+  siteConfig.email.includes('@');
+const isLiveUrl = (val: string): boolean => /^https?:\/\//i.test(val.trim());
+
+const primaryProfiles = siteConfig.profiles.filter((p) =>
+  ['linkedin', 'orcid', 'github'].includes(p.id)
+);
+---
+
+<BaseLayout
+  title="Contact"
+  description="Availability for public health, epidemiology, biostatistics, Clinical SAS, and health informatics roles, internships, and freelance engagements."
+>
+  <section class="container-page py-12 sm:py-16">
+    <header class="max-w-3xl">
+      <p class="section-eyebrow">Availability &amp; Inquiries</p>
+      <h1 class="mt-1.5 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
+        Get in Touch
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        Reach out regarding full-time public health or clinical data roles, paid graduate internships, freelance biostatistics and health informatics consulting, or research and advocacy collaborations.
+      </p>
+    </header>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-12">
+      <!-- Availability & Direct Links -->
+      <div class="space-y-6 lg:col-span-5">
+        <section
+          aria-labelledby="availability-heading"
+          class="card-editorial border-t-4 border-t-clinical-700 p-6 dark:border-t-teal-400"
+        >
+          <span class="inline-flex items-center gap-2 rounded-full bg-clinical-50 px-3 py-1 text-xs font-bold text-clinical-800 ring-1 ring-inset ring-clinical-700/20 dark:bg-teal-950/70 dark:text-teal-200 dark:ring-teal-400/25">
+            <span aria-hidden="true" class="h-2 w-2 rounded-full bg-clinical-700 dark:bg-teal-400"></span>
+            {siteConfig.availability.status}
+          </span>
+
+          <h2 id="availability-heading" class="mt-3 text-xl font-bold text-slate-900 dark:text-white">
+            Roles &amp; Geographic Availability
+          </h2>
+
+          <div class="mt-4 space-y-4 text-sm">
+            <div>
+              <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                Engagement Types
+              </h3>
+              <ul class="mt-2 list-disc space-y-1.5 pl-5 text-slate-700 dark:text-slate-300">
+                {siteConfig.availability.engagementTypes.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                Locations &amp; Time Zones
+              </h3>
+              <ul class="mt-2 list-disc space-y-1.5 pl-5 text-slate-700 dark:text-slate-300">
+                {siteConfig.availability.regions.map((region) => <li>{region}</li>)}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="direct-channels-heading" class="card-editorial p-6">
+          <h2 id="direct-channels-heading" class="text-lg font-bold text-slate-900 dark:text-white">
+            Direct Email &amp; Profiles
+          </h2>
+
+          <div class="mt-4">
+            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+              Email
+            </p>
+            {
+              isLiveEmail ? (
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  class="mt-1 inline-block text-sm font-semibold text-clinical-700 hover:underline dark:text-teal-400"
+                >
+                  {siteConfig.email}
+                </a>
+              ) : (
+                <p class="mt-1 font-mono text-xs text-slate-600 dark:text-slate-400">
+                  {siteConfig.email}
+                </p>
+              )
+            }
+          </div>
+
+          <div class="mt-5 flex flex-wrap gap-2.5">
+            {
+              primaryProfiles.map((profile) =>
+                isLiveUrl(profile.url) ? (
+                  <a
+                    href={profile.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-secondary px-4 py-2 text-xs"
+                  >
+                    {profile.label}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  <span
+                    title={profile.url}
+                    class="inline-flex items-center rounded-lg border border-dashed border-slate-300 px-3.5 py-2 text-xs font-medium text-slate-600 dark:border-slate-700 dark:text-slate-400"
+                  >
+                    {profile.label} (link pending)
+                  </span>
+                )
+              )
+            }
+          </div>
+        </section>
+      </div>
+
+      <!-- Static-Ready Contact Form -->
+      <section aria-labelledby="form-heading" class="card-editorial p-6 sm:p-8 lg:col-span-7">
+        <h2 id="form-heading" class="text-xl font-bold text-slate-900 dark:text-white">
+          Send a Message
+        </h2>
+        <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+          Please do not include sensitive personal health information (PHI) in this contact form.
+        </p>
+
+        {/*
+          STATIC FORM ENDPOINT:
+          Replace `contactFormAction` in `src/data/siteConfig.ts` with your real
+          Formspree (https://formspree.io/f/your-id) or Web3Forms endpoint.
+        */}
+        <form
+          id="contact-form"
+          method="POST"
+          action={siteConfig.contactFormAction}
+          class="mt-6 space-y-5"
+          novalidate
+        >
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label
+                for="contact-name"
+                class="block text-sm font-semibold text-slate-800 dark:text-slate-200"
+              >
+                Full Name <span class="text-clinical-700 dark:text-teal-400" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="Dr. / Ms. / Mr. Full Name"
+                class="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-clinical-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+              />
+            </div>
+
+            <div>
+              <label
+                for="contact-email"
+                class="block text-sm font-semibold text-slate-800 dark:text-slate-200"
+              >
+                Email Address <span class="text-clinical-700 dark:text-teal-400" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="you@organization.org"
+                class="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-clinical-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              for="contact-topic"
+              class="block text-sm font-semibold text-slate-800 dark:text-slate-200"
+            >
+              Inquiry Type
+            </label>
+            <select
+              id="contact-topic"
+              name="topic"
+              class="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm focus:border-clinical-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+            >
+              <option value="full-time">Full-Time Public Health / Clinical Data Role</option>
+              <option value="internship">Paid Graduate Internship</option>
+              <option value="freelance">Freelance Biostatistics / Health Informatics Project</option>
+              <option value="research-advocacy">Research or Public Health Advocacy Collaboration</option>
+              <option value="other">General Inquiry</option>
+            </select>
+          </div>
+
+          <div>
+            <label
+              for="contact-message"
+              class="block text-sm font-semibold text-slate-800 dark:text-slate-200"
+            >
+              Message <span class="text-clinical-700 dark:text-teal-400" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows={5}
+              required
+              placeholder="Share role details, project scope, timeline, or collaboration ideas..."
+              class="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-clinical-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+            ></textarea>
+          </div>
+
+          <div
+            id="form-feedback"
+            role="status"
+            aria-live="polite"
+            class="hidden rounded-lg border px-4 py-3 text-sm"
+          ></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button type="submit" class="btn-primary">
+              Send Message
+            </button>
+            <span class="text-xs text-slate-500 dark:text-slate-400">
+              * Required fields
+            </span>
+          </div>
+        </form>
+      </section>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const feedback = document.getElementById('form-feedback');
+
+  const showFeedback = (message: string, isError: boolean) => {
+    if (!feedback) return;
+    feedback.textContent = message;
+    feedback.classList.remove(
+      'hidden',
+      'border-red-300',
+      'bg-red-50',
+      'text-red-900',
+      'dark:border-red-800',
+      'dark:bg-red-950/60',
+      'dark:text-red-200',
+      'border-clinical-700/30',
+      'bg-clinical-50',
+      'text-clinical-900',
+      'dark:border-teal-500/30',
+      'dark:bg-teal-950/60',
+      'dark:text-teal-200'
+    );
+
+    if (isError) {
+      feedback.classList.add(
+        'border-red-300',
+        'bg-red-50',
+        'text-red-900',
+        'dark:border-red-800',
+        'dark:bg-red-950/60',
+        'dark:text-red-200'
+      );
+    } else {
+      feedback.classList.add(
+        'border-clinical-700/30',
+        'bg-clinical-50',
+        'text-clinical-900',
+        'dark:border-teal-500/30',
+        'dark:bg-teal-950/60',
+        'dark:text-teal-200'
+      );
+    }
+  };
+
+  form?.addEventListener('submit', (event: SubmitEvent) => {
+    const nameInput = document.getElementById('contact-name') as HTMLInputElement | null;
+    const emailInput = document.getElementById('contact-email') as HTMLInputElement | null;
+    const messageInput = document.getElementById('contact-message') as HTMLTextAreaElement | null;
+
+    const nameVal = nameInput?.value.trim() ?? '';
+    const emailVal = emailInput?.value.trim() ?? '';
+    const messageVal = messageInput?.value.trim() ?? '';
+
+    if (!nameVal || !emailVal || !messageVal) {
+      event.preventDefault();
+      showFeedback('Please complete your name, email address, and message before submitting.', true);
+      if (!nameVal) nameInput?.focus();
+      else if (!emailVal) emailInput?.focus();
+      else messageInput?.focus();
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(emailVal)) {
+      event.preventDefault();
+      showFeedback('Please enter a valid email address.', true);
+      emailInput?.focus();
+      return;
+    }
+
+    const actionAttr = form.getAttribute('action') ?? '';
+    if (!/^https?:\/\//i.test(actionAttr.trim())) {
+      event.preventDefault();
+      showFeedback(
+        'Form validation passed. To receive live submissions, replace `contactFormAction` in `src/data/siteConfig.ts` with your Formspree or Web3Forms endpoint URL.',
+        false
+      );
+    }
+  });
+</script>

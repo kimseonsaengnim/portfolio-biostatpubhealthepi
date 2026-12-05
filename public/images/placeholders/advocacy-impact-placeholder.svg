@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="adv-title adv-desc">
+  <title id="adv-title">Public Health Advocacy and Community Impact Schematic</title>
+  <desc id="adv-desc">Visual summary of public health advocacy pillars: disability inclusion, mental health, HIV, AMR, IPC, and health education.</desc>
+  <rect width="800" height="450" fill="#F8F7F4"/>
+  <rect x="32" y="32" width="736" height="386" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="64" y="76" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Public Health Advocacy &amp; Community Impact</text>
+  <text x="64" y="98" font-family="monospace" font-size="12.5" fill="#0F6B6B">Evidence Translation · Accessibility · Community-Centered Health Communication</text>
+  <!-- 6 Pillar Cards -->
+  <g font-family="system-ui, sans-serif">
+    <rect x="64" y="126" width="212" height="118" rx="10" fill="#F0FDFA" stroke="#99F6E4"/>
+    <text x="82" y="158" font-size="13.5" font-weight="700" fill="#134E4A">Disability Inclusion</text>
+    <text x="82" y="182" font-size="11.5" fill="#334155">PWD Council leadership &amp;</text>
+    <text x="82" y="200" font-size="11.5" fill="#334155">accessible health systems</text>
+
+    <rect x="294" y="126" width="212" height="118" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="312" y="158" font-size="13.5" font-weight="700" fill="#0F172A">Mental Health</text>
+    <text x="312" y="182" font-size="11.5" fill="#334155">UNESCO Clubs youth</text>
+    <text x="312" y="200" font-size="11.5" fill="#334155">awareness &amp; stigma reduction</text>
+
+    <rect x="524" y="126" width="210" height="118" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="542" y="158" font-size="13.5" font-weight="700" fill="#0F172A">HIV Awareness</text>
+    <text x="542" y="182" font-size="11.5" fill="#334155">Surveillance literacy &amp;</text>
+    <text x="542" y="200" font-size="11.5" fill="#334155">preventive outreach</text>
+
+    <rect x="64" y="264" width="212" height="118" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="82" y="296" font-size="13.5" font-weight="700" fill="#0F172A">AMR Stewardship</text>
+    <text x="82" y="320" font-size="11.5" fill="#334155">Antimicrobial resistance</text>
+    <text x="82" y="338" font-size="11.5" fill="#334155">education &amp; policy briefs</text>
+
+    <rect x="294" y="264" width="212" height="118" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="312" y="296" font-size="13.5" font-weight="700" fill="#0F172A">IPC Awareness</text>
+    <text x="312" y="320" font-size="11.5" fill="#334155">Infection prevention &amp;</text>
+    <text x="312" y="338" font-size="11.5" fill="#334155">control communication</text>
+
+    <rect x="524" y="264" width="210" height="118" rx="10" fill="#F0FDFA" stroke="#99F6E4"/>
+    <text x="542" y="296" font-size="13.5" font-weight="700" fill="#134E4A">Health Education</text>
+    <text x="542" y="320" font-size="11.5" fill="#334155">Plain-language science &amp;</text>
+    <text x="542" y="338" font-size="11.5" fill="#334155">curriculum analysis</text>
+  </g>
+</svg>

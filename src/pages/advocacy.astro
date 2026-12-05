@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdvocacyCard from '../components/AdvocacyCard.astro';
+import { advocacyEntries } from '../data/advocacy';
+---
+
+<BaseLayout
+  title="Public Health Advocacy"
+  description="Community impact and public health advocacy across disability rights and inclusion (PWD council), mental health awareness (UNESCO Clubs), HIV, AMR, IPC, and health education."
+>
+  <section class="container-page py-12 sm:py-16">
+    <header class="max-w-3xl">
+      <p class="section-eyebrow">Community Impact &amp; Health Equity</p>
+      <h1 class="mt-1.5 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
+        Public Health Advocacy &amp; Leadership
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        Quantitative public health work only matters when evidence reaches the communities it is meant to protect. This page highlights volunteer leadership, youth awareness campaigns, and plain-language health communication across disability inclusion, mental health, HIV, AMR, IPC, and science education.
+      </p>
+    </header>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {advocacyEntries.map((entry) => <AdvocacyCard entry={entry} />)}
+    </div>
+
+    <aside class="card-editorial mt-12 p-6 sm:p-8" aria-labelledby="accessibility-commitment">
+      <p class="section-eyebrow">Design &amp; Inclusion Standard</p>
+      <h2 id="accessibility-commitment" class="mt-1 text-xl font-bold text-slate-900 dark:text-white">
+        Commitment to Digital &amp; Informational Accessibility
+      </h2>
+      <p class="mt-2.5 max-w-3xl text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+        Informed by volunteer leadership with Persons with Disabilities (PWD) councils, this portfolio and its accompanying plain-language briefs are designed with WCAG 2.1 AA principles in mind: semantic landmarks, keyboard navigation, high-contrast palettes, and jargon-free public health summaries.
+      </p>
+    </aside>
+  </section>
+</BaseLayout>

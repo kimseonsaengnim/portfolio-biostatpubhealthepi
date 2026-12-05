@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TechStackMatrix from '../components/TechStackMatrix.astro';
+import { siteConfig } from '../data/siteConfig';
+
+const isLiveUrl = (val: string): boolean => /^https?:\/\//i.test(val.trim());
+---
+
+<BaseLayout
+  title="About"
+  description="Background, quantitative public health philosophy, workflow-grouped technical stack, and CV download."
+>
+  <section class="container-page py-12 sm:py-16">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-8">
+        <p class="section-eyebrow">Background &amp; Approach</p>
+        <h1 class="mt-1.5 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
+          About {siteConfig.fullName}
+        </h1>
+        <p class="mt-4 text-lg font-medium leading-relaxed text-clinical-800 dark:text-teal-300">
+          {siteConfig.aboutNarrative.lead}
+        </p>
+
+        <div class="mt-6 space-y-4 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          {siteConfig.aboutNarrative.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4">
+        <div class="card-editorial sticky top-24 p-6">
+          <p class="section-eyebrow">Curriculum Vitae &amp; Profiles</p>
+          <h2 class="mt-1 text-lg font-bold text-slate-900 dark:text-white">
+            Quick Links
+          </h2>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+            {siteConfig.availability.details}
+          </p>
+
+          <div class="mt-5 flex flex-col gap-2.5">
+            <a href={siteConfig.cvPath} download class="btn-primary w-full">
+              Download Full CV (PDF)
+            </a>
+            <a href="/contact" class="btn-secondary w-full">
+              Contact &amp; Availability
+            </a>
+          </div>
+
+          <div class="mt-6 border-t border-slate-200 pt-5 dark:border-slate-800">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+              Research &amp; Code Profiles
+            </p>
+            <ul class="mt-3 space-y-2">
+              {
+                siteConfig.profiles.map((profile) => (
+                  <li class="text-sm">
+                    {isLiveUrl(profile.url) ? (
+                      <a
+                        href={profile.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex items-center justify-between font-medium text-clinical-700 hover:underline dark:text-teal-400"
+                      >
+                        <span>{profile.label}</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      <span
+                        title={profile.url}
+                        class="flex items-center justify-between text-slate-600 dark:text-slate-400"
+                      >
+                        <span class="font-medium">{profile.label}</span>
+                        <span class="font-mono text-[11px]">(link pending)</span>
+                      </span>
+                    )}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Guiding Principles -->
+    <section class="mt-14" aria-labelledby="principles-heading">
+      <p class="section-eyebrow">Operating Principles</p>
+      <h2 id="principles-heading" class="mt-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+        How I Work with Health Data
+      </h2>
+      <div class="mt-5 grid gap-4 md:grid-cols-3">
+        {
+          siteConfig.aboutNarrative.values.map((value) => (
+            <article class="card-editorial p-5">
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">
+                {value.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                {value.detail}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Full Tech Stack Matrix -->
+    <section id="tech-stack" class="mt-14 scroll-mt-24" aria-labelledby="full-stack-heading">
+      <p class="section-eyebrow">End-to-End Analytics Stack</p>
+      <h2 id="full-stack-heading" class="mt-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+        Workflow-Grouped Technical Matrix
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
+        Grouped by analytical workflow stage—from clinical and statistical programming to data governance, interactive BI dashboards, and FAIR scientific publishing.
+      </p>
+      <div class="mt-6">
+        <TechStackMatrix compact={false} />
+      </div>
+    </section>
+  </section>
+</BaseLayout>
